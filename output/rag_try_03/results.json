@@ -1,0 +1,202 @@
+{
+  "metadata": {
+    "created_at": "2026-12-07T02:34:04.688465+00:00",
+    "retrieval_only": false,
+    "settings": {
+      "backend": "auto",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "embedding_dim": 384,
+      "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "recall_k": 20,
+      "top_k": 3,
+      "rrf_k": 60,
+      "bm25_k1": 1.2,
+      "bm25_b": 0.75,
+      "max_length": 512,
+      "inference_concurrency": 2,
+      "timeout": 120.0
+    },
+    "generator_model": "openai/gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-120b",
+    "index": {
+      "singleton": true,
+      "embedding_model": "all-MiniLM-L6-v2",
+      "embedding_dim": 384,
+      "document_count": 14,
+      "total_length": 599,
+      "updated_at": "2026-12-07T02:03:24.544589+00:00"
+    },
+    "api_pacing": {
+      "request_interval": 15.0,
+      "rate_limit_retries": 6,
+      "judge_workers": 1,
+      "judge_timeout": 300
+    },
+    "dataset_sha256": "790f40e04d1449888ad85c2163162c46dbf27d5eb55c9b578d8325c2eede2c0b"
+  },
+  "summary": {
+    "baseline": {
+      "samples": 1,
+      "retrieval_p95_ms": 27.491600019857287,
+      "end_to_end_p95_ms": 1636.2413000315428,
+      "context_recall": 1.0,
+      "context_precision": 0.99999999995,
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 0.5069673041932784,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.3333333333333333
+    },
+    "hybrid_rerank": {
+      "samples": 1,
+      "retrieval_p95_ms": 414.48869998566806,
+      "end_to_end_p95_ms": 14164.889000006951,
+      "context_recall": 1.0,
+      "context_precision": 0.99999999995,
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 0.6908700293436607,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.3333333333333333
+    }
+  },
+  "records": {
+    "baseline": [
+      {
+        "id": "rag-01",
+        "category": "exact",
+        "question": "SKU-9021 定制款耳机拆封后支持 7 天无理由退货吗？",
+        "ground_truth": "SKU-9021 属于个人定制耳机，非质量问题拆封后不支持 7 天无理由退货。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "不支持。SKU‑9021 为个人定制耳机，若非质量问题在拆封后不能享受 7 天无理由退货。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.9055566787719727,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.8350121974945068,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.4090231169434675,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 27.491600019857287,
+        "end_to_end_ms": 1636.2413000315428,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.5069673041932784
+        }
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "id": "rag-01",
+        "category": "exact",
+        "question": "SKU-9021 定制款耳机拆封后支持 7 天无理由退货吗？",
+        "ground_truth": "SKU-9021 属于个人定制耳机，非质量问题拆封后不支持 7 天无理由退货。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "不支持。SKU‑9021 为个人定制耳机，若非质量问题在拆封后不能享受 7 天无理由退货。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 23.372936176854427,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 8.516749382019043,
+            "score": 8.516749382019043
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 17.043044135260313,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 8.355767250061035,
+            "score": 8.355767250061035
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 5.253625060192879,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.003124237060547,
+            "score": 6.003124237060547
+          }
+        ],
+        "retrieval_ms": 414.48869998566806,
+        "end_to_end_ms": 14164.889000006951,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.6908700293436607
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Local socket smoke: real FastAPI, Mock LangGraph, SQLite checkpoints/business; Redis PING stubbed; no PostgreSQL.",
+  "users": 5,
+  "duration_seconds": 10,
+  "mock_first_token_ms": 150,
+  "mock_interval_ms": 30,
+  "exit_codes": {
+    "chat": 0,
+    "injected_error": 1
+  },
+  "not_a_production_capacity_claim": true
+}

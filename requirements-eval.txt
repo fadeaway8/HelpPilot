@@ -1,0 +1,6 @@
+# Install on top of requirements.txt. Pinned to the evaluate()/metric API used by eval_rag.py.
+ragas==0.3.9
+datasets>=3,<5
+langchain-huggingface>=0.1,<2
+# 0.4 removed modules imported by Ragas 0.3.9 at startup (e.g. ChatVertexAI).
+langchain-community==0.3.31

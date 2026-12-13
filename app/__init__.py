@@ -1,0 +1,1 @@
+"""HelpPilot backend application."""

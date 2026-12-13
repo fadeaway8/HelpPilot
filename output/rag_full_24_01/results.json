@@ -1,0 +1,3321 @@
+{
+  "metadata": {
+    "created_at": "2026-12-07T06:54:58.480885+00:00",
+    "retrieval_only": false,
+    "settings": null,
+    "generator_model": null,
+    "index": null,
+    "legacy_pipeline_import": true,
+    "generation_provenance": "not recorded by the original script",
+    "judge_model": "openai/gpt-oss-120b",
+    "judge_embedding_model": "all-MiniLM-L6-v2",
+    "expected_case_ids": [
+      "rag-01",
+      "rag-02",
+      "rag-03",
+      "rag-04",
+      "rag-05",
+      "rag-06",
+      "rag-07",
+      "rag-08",
+      "rag-09",
+      "rag-10",
+      "rag-11",
+      "rag-12",
+      "rag-13",
+      "rag-14",
+      "rag-15",
+      "rag-16",
+      "rag-17",
+      "rag-18",
+      "rag-19",
+      "rag-20",
+      "rag-21",
+      "rag-22",
+      "rag-23",
+      "rag-24"
+    ],
+    "pipeline_complete": true,
+    "dataset_sha256": "a67aa56329301cdec6bbe1dd55eb61561a15b9615fab31366e1afb8f53ae1ae4",
+    "finished_at": "2026-12-09T00:19:52.609866+00:00",
+    "api_pacing": {
+      "request_interval": 15,
+      "rate_limit_retries": 6,
+      "judge_workers": 1,
+      "judge_timeout": 14400.0,
+      "max_rate_limit_wait": 3600.0
+    }
+  },
+  "summary": {
+    "baseline": {
+      "samples": 24,
+      "retrieval_p95_ms": 39.62621495593339,
+      "end_to_end_p95_ms": 15376.643995026825,
+      "context_recall": 1.0,
+      "context_precision": 0.888888888815972,
+      "faithfulness": 0.8437500000000001,
+      "answer_relevancy": 0.6611684644082855,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.361111111111111
+    },
+    "hybrid_rerank": {
+      "samples": 24,
+      "retrieval_p95_ms": 399.0607899613679,
+      "end_to_end_p95_ms": 15237.195249972865,
+      "context_recall": 1.0,
+      "context_precision": 0.9444444443628471,
+      "faithfulness": 0.875,
+      "answer_relevancy": 0.6915046134492532,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.3472222222222221
+    }
+  },
+  "records": {
+    "baseline": [
+      {
+        "id": "rag-01",
+        "category": "exact",
+        "question": "SKU-9021 定制款耳机拆封后支持 7 天无理由退货吗？",
+        "ground_truth": "SKU-9021 属于个人定制耳机，非质量问题拆封后不支持 7 天无理由退货。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "不支持。SKU‑9021 为个人定制耳机，若非质量问题而已拆封，则不能在 7 天内无理由退货【sku-9021-custom】.",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.9055566787719727,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.8350121974945068,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.4090231169434675,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 25.782200042158365,
+        "end_to_end_ms": 1805.2614000625908,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6873109316415328
+        }
+      },
+      {
+        "id": "rag-02",
+        "category": "exact",
+        "question": "SKU-9021 确认有制造缺陷后怎么售后？",
+        "ground_truth": "凭订单号申请售后检测，确认制造缺陷后提供更换。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "在确认 SKU‑9021 存在制造缺陷后，您可凭订单号申请售后检测，检测确认后我们会为您更换耳机。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.7127920601604006,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.6108741942308605,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.4588269181108301,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 30.083599966019392,
+        "end_to_end_ms": 14964.228099910542,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.7359291885645959
+        }
+      },
+      {
+        "id": "rag-03",
+        "category": "exact",
+        "question": "SKU-7788 是蓝牙什么版本？",
+        "ground_truth": "SKU-7788 支持蓝牙 5.3。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "SKU‑7788 支持蓝牙 5.3 版本【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.6056384028684619,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.5896560725467229,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.4495710328604898,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 30.733900028280914,
+        "end_to_end_ms": 14694.237499963492,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.49999999995,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.375446540501593
+        }
+      },
+      {
+        "id": "rag-04",
+        "category": "exact",
+        "question": "SKU-7788 单次和带盒续航分别多久？",
+        "ground_truth": "SKU-7788 单次续航 8 小时，配合充电盒总续航 32 小时。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "SKU‑7788 的单次续航约为 8 小时，配合充电盒使用时总续航可达 32 小时【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.6365059234794436,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.6237630472324474,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.4274886082133167,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 29.760400066152215,
+        "end_to_end_ms": 14714.65109998826,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.20373014289210503
+        }
+      },
+      {
+        "id": "rag-05",
+        "category": "exact",
+        "question": "SKU-7788 没用过包装完整，几天内能退？",
+        "ground_truth": "未使用且包装完整时，签收后 7 天内可申请无理由退货。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "未使用且包装完整的 SKU‑7788，可在签收后 **7 天内** 申请无理由退货【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.7003995776176453,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.6712392568588257,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.4437649317067974,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 39.72909995354712,
+        "end_to_end_ms": 15325.974899926223,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.49999999995,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.32554594499297723
+        }
+      },
+      {
+        "id": "rag-06",
+        "category": "exact",
+        "question": "SKU-6600 的容量和 USB-C 最大功率是多少？",
+        "ground_truth": "额定容量为 10000mAh，USB-C 最大输出 20W。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "SKU‑6600 的额定容量为 **10000 mAh**，USB‑C 最大输出功率为 **20 W**【sku-6600-battery】.",
+        "contexts": [
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。"
+        ],
+        "passages": [
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.7068891278637546,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.36087191104888916,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.33689558506011963,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          }
+        ],
+        "retrieval_ms": 29.9656999995932,
+        "end_to_end_ms": 15028.546100016683,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6197468124376447
+        }
+      },
+      {
+        "id": "rag-07",
+        "category": "exact",
+        "question": "SKU-6600 能走航空快递吗？",
+        "ground_truth": "不能。SKU-6600 仅支持标准陆运，不支持航空快递。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "不能。SKU‑6600 仅支持标准陆运，不支持航空快递【sku-6600-battery】.",
+        "contexts": [
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。"
+        ],
+        "passages": [
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.5697366768592588,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.5202238845691759,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.5172806669902413,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          }
+        ],
+        "retrieval_ms": 28.41579995583743,
+        "end_to_end_ms": 14938.902199966833,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.41119958183920186
+        }
+      },
+      {
+        "id": "rag-08",
+        "category": "exact",
+        "question": "SKU-6600 发货后几天送达？",
+        "ground_truth": "预计 5 至 8 个工作日送达。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "根据 SKU‑6600 的商品说明，发货后预计需要 **5 至 8 个工作日** 能送达【sku-6600-battery】。",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.602511072009143,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.5698536890832381,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.5599155616911251,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 32.218300038948655,
+        "end_to_end_ms": 14958.044500090182,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.3333333333,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7791380231605151
+        }
+      },
+      {
+        "id": "rag-09",
+        "category": "semantic",
+        "question": "我买的那款定制耳机已经拆开了，只是不喜欢了，能退吗？",
+        "ground_truth": "如果是 SKU-9021 定制耳机，非质量问题拆封后不支持 7 天无理由退货。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "根据 SKU‑9021（个人定制耳机）的退货规则，拆封后若不是质量问题，是不支持 7 天无理由退货的。只有在确认存在制造缺陷时，才可以凭订单号申请售后检测并更换。因此，已拆开的、仅因为不喜欢而想退的定制耳机无法办理无理由退货。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.6811467409133911,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.6229369640350342,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.2746798664713084,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 35.85039998870343,
+        "end_to_end_ms": 15311.307099997066,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.7962518365183935
+        }
+      },
+      {
+        "id": "rag-10",
+        "category": "semantic",
+        "question": "标准款耳机加上充电盒能听多久？",
+        "ground_truth": "SKU-7788 标准耳机配合充电盒总续航 32 小时。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "标准款耳机单次可使用约 8 小时，配合充电盒后总续航可达 32 小时【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.6408226490020752,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.6349649429321289,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.22865946845299545,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 32.50770003069192,
+        "end_to_end_ms": 14780.424099997617,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7955522892966359
+        }
+      },
+      {
+        "id": "rag-11",
+        "category": "semantic",
+        "question": "移动电源能不能加急坐飞机送来？",
+        "ground_truth": "SKU-6600 移动电源仅支持标准陆运，不支持航空快递。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "不能。该移动电源仅支持标准陆运，不支持航空快递，无法加急坐飞机送达【sku-6600-battery】。",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.542601466178894,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.47163236141204834,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.24761359422045004,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 37.680900073610246,
+        "end_to_end_ms": 14946.426899987273,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.3333333333,
+          "faithfulness": 1.0,
+          "answer_relevancy": -0.04355101901372965
+        }
+      },
+      {
+        "id": "rag-12",
+        "category": "semantic",
+        "question": "这款定制耳机坏了是直接退钱还是换货？",
+        "ground_truth": "SKU-9021 质量问题需凭订单号检测，确认制造缺陷后更换。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "根据 SKU‑9021 的售后规则，若出现质量问题，需凭订单号申请售后检测，确认是制造缺陷后会提供**换货**，而不是直接退款。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "score": 0.7718614475809679,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）"
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "score": 0.7422368680097553,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）"
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "score": 0.2962426907582245,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）"
+          }
+        ],
+        "retrieval_ms": 35.496999975293875,
+        "end_to_end_ms": 14768.678199965507,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.3566178428211019
+        }
+      },
+      {
+        "id": "rag-13",
+        "category": "semantic",
+        "question": "How long does a refund take to show up?",
+        "ground_truth": "Refunds go to the original payment method and take 5-7 business days to appear.",
+        "reference_doc_ids": [
+          "refund-policy"
+        ],
+        "answer": "Refunds typically appear in your original payment method within 5–7 business days after they’re issued. 【refund-policy】",
+        "contexts": [
+          "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier."
+        ],
+        "passages": [
+          {
+            "id": "refund-policy::0",
+            "doc_id": "refund-policy",
+            "content": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Refund Policy"
+            },
+            "score": 0.7719029188156128,
+            "text": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "score": 0.5629785917414084,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation"
+          },
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "score": 0.5319461822509766,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges"
+          }
+        ],
+        "retrieval_ms": 34.27509998437017,
+        "end_to_end_ms": 14968.720200005919,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8540954730765251
+        }
+      },
+      {
+        "id": "rag-14",
+        "category": "exact",
+        "question": "After how many days without tracking movement is a parcel lost?",
+        "ground_truth": "An order with no tracking movement for 10 or more days qualifies as lost.",
+        "reference_doc_ids": [
+          "refund-policy",
+          "lost-missing-packages"
+        ],
+        "answer": "A parcel is considered lost when there has been **no tracking movement for 10 or more days** (or when the carrier marks it lost)【refund-policy】【lost-missing-packages】.",
+        "contexts": [
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+          "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding."
+        ],
+        "passages": [
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "score": 0.6095937490463257,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.56534743309021,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages"
+          },
+          {
+            "id": "lost-missing-packages::1",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.5385655439755006,
+            "text": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "title": "Lost or Missing Packages"
+          }
+        ],
+        "retrieval_ms": 31.89139999449253,
+        "end_to_end_ms": 14859.216299955733,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 1.0,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.8333333332916666,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7674942126930772
+        }
+      },
+      {
+        "id": "rag-15",
+        "category": "semantic",
+        "question": "It says delivered but there is nothing at my door. What now?",
+        "ground_truth": "Check with neighbors and the building office, then wait 48 hours because packages can be scanned early.",
+        "reference_doc_ids": [
+          "lost-missing-packages"
+        ],
+        "answer": "If the carrier’s tracking says the order was delivered but you don’t see it, first check with anyone who might have received it for you – neighbors, a building office, a front‑desk, etc. After you’ve asked around, wait about 48 hours, because sometimes packages are scanned as “delivered” before they actually reach the door. If after that you still have nothing and the tracking shows no movement for 10 days or more, the carrier would consider the package lost and you would be eligible for a full refund of the order (including original shipping) [lost-missing-packages] [refund-policy]",
+        "contexts": [
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed."
+        ],
+        "passages": [
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.5652070045471191,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages"
+          },
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "score": 0.3053518533706665,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "shipping-delivery::0",
+            "doc_id": "shipping-delivery",
+            "content": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Shipping & Delivery"
+            },
+            "score": 0.30203717947006226,
+            "text": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "title": "Shipping & Delivery"
+          }
+        ],
+        "retrieval_ms": 36.747499951161444,
+        "end_to_end_ms": 15533.93309994135,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.8333333332916666,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6053182834361774
+        }
+      },
+      {
+        "id": "rag-16",
+        "category": "exact",
+        "question": "What are the standard and express shipping times?",
+        "ground_truth": "Standard shipping takes 3-5 business days and express takes 1-2 business days.",
+        "reference_doc_ids": [
+          "shipping-delivery"
+        ],
+        "answer": "Standard shipping takes 3‑5 business days, and express shipping takes 1‑2 business days【shipping-delivery】.",
+        "contexts": [
+          "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+          "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day."
+        ],
+        "passages": [
+          {
+            "id": "shipping-delivery::0",
+            "doc_id": "shipping-delivery",
+            "content": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Shipping & Delivery"
+            },
+            "score": 0.6917003393173218,
+            "text": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "title": "Shipping & Delivery"
+          },
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.4178341031074524,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages"
+          },
+          {
+            "id": "contact-escalation::0",
+            "doc_id": "contact-escalation",
+            "content": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Contact & Escalation"
+            },
+            "score": 0.36105967644034864,
+            "text": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "title": "Contact & Escalation"
+          }
+        ],
+        "retrieval_ms": 33.43549999408424,
+        "end_to_end_ms": 15090.86760005448,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.923447996324373
+        }
+      },
+      {
+        "id": "rag-17",
+        "category": "semantic",
+        "question": "I changed my mind but the package already shipped. Can I cancel?",
+        "ground_truth": "Shipped orders cannot be cancelled; refuse delivery or start a return instead.",
+        "reference_doc_ids": [
+          "order-cancellation"
+        ],
+        "answer": "No. Once an order has shipped it cannot be cancelled. Instead, you can refuse delivery or begin a return after you receive it. [order-cancellation]",
+        "contexts": [
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted."
+        ],
+        "passages": [
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "score": 0.5624814890336113,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation"
+          },
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "score": 0.41958582401275635,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges"
+          },
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "score": 0.3882983326911926,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy"
+          }
+        ],
+        "retrieval_ms": 35.97909992095083,
+        "end_to_end_ms": 15112.76079993695,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.8369627487664246
+        }
+      },
+      {
+        "id": "rag-18",
+        "category": "semantic",
+        "question": "Can I send back a gift card?",
+        "ground_truth": "Gift cards cannot be returned.",
+        "reference_doc_ids": [
+          "returns-exchanges"
+        ],
+        "answer": "No. Gift cards cannot be returned. [returns-exchanges]",
+        "contexts": [
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion."
+        ],
+        "passages": [
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "score": 0.5370876789093018,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges"
+          },
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "score": 0.39699405431747437,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "score": 0.35835902591240354,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy"
+          }
+        ],
+        "retrieval_ms": 26.88979997765273,
+        "end_to_end_ms": 15000.638399971649,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.9126156813091097
+        }
+      },
+      {
+        "id": "rag-19",
+        "category": "exact",
+        "question": "What do I need for a warranty claim?",
+        "ground_truth": "Provide the order number and a description of the defect. Manufacturing defects are handled with a replacement.",
+        "reference_doc_ids": [
+          "warranty"
+        ],
+        "answer": "For a warranty claim you must provide the order number and a description of the defect. [ warranty ]",
+        "contexts": [
+          "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+          "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion."
+        ],
+        "passages": [
+          {
+            "id": "warranty::0",
+            "doc_id": "warranty",
+            "content": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Warranty"
+            },
+            "score": 0.5535501837730408,
+            "text": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "title": "Warranty"
+          },
+          {
+            "id": "contact-escalation::0",
+            "doc_id": "contact-escalation",
+            "content": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Contact & Escalation"
+            },
+            "score": 0.24314003417313212,
+            "text": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "title": "Contact & Escalation"
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "score": 0.22645831388732196,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy"
+          }
+        ],
+        "retrieval_ms": 34.94219994172454,
+        "end_to_end_ms": 15020.877199945971,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8852212729028318
+        }
+      },
+      {
+        "id": "rag-20",
+        "category": "semantic",
+        "question": "I dropped my electronics. Is the damage covered?",
+        "ground_truth": "Accidental damage is not covered by the limited warranty.",
+        "reference_doc_ids": [
+          "warranty"
+        ],
+        "answer": "No. The 1‑year limited warranty for electronics only covers manufacturing defects; accidental damage such as dropping the item is not covered. [warranty]",
+        "contexts": [
+          "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+          "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding."
+        ],
+        "passages": [
+          {
+            "id": "warranty::0",
+            "doc_id": "warranty",
+            "content": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Warranty"
+            },
+            "score": 0.6016300916671753,
+            "text": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "title": "Warranty"
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "score": 0.30610176252105903,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "lost-missing-packages::1",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.21065916355495706,
+            "text": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "title": "Lost or Missing Packages"
+          }
+        ],
+        "retrieval_ms": 34.31000001728535,
+        "end_to_end_ms": 15385.585600044578,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.7369563935246276
+        }
+      },
+      {
+        "id": "rag-21",
+        "category": "semantic",
+        "question": "Can an agent change my saved credit card?",
+        "ground_truth": "Support agents cannot view or change stored card details. Update the payment method from Account Settings.",
+        "reference_doc_ids": [
+          "account-payment"
+        ],
+        "answer": "No. Support agents cannot view or change stored card details; only you can update your payment method from Account Settings. 【account-payment】",
+        "contexts": [
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier."
+        ],
+        "passages": [
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "score": 0.5351150312951198,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment"
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "score": 0.24620117315033008,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "score": 0.23267005487262915,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges"
+          }
+        ],
+        "retrieval_ms": 39.0431999694556,
+        "end_to_end_ms": 14893.169399932958,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7307233149513017
+        }
+      },
+      {
+        "id": "rag-22",
+        "category": "exact",
+        "question": "When is customer support open?",
+        "ground_truth": "Support is open 9am-6pm ET, Monday to Friday.",
+        "reference_doc_ids": [
+          "contact-escalation"
+        ],
+        "answer": "Customer support is open 9 a.m. – 6 p.m. ET, Monday through Friday. [contact-escalation]",
+        "contexts": [
+          "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early."
+        ],
+        "passages": [
+          {
+            "id": "contact-escalation::0",
+            "doc_id": "contact-escalation",
+            "content": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Contact & Escalation"
+            },
+            "score": 0.5794617957037175,
+            "text": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "title": "Contact & Escalation"
+          },
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "score": 0.30287252051398084,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment"
+          },
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.29618058823462845,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages"
+          }
+        ],
+        "retrieval_ms": 31.836099922657013,
+        "end_to_end_ms": 15074.470299994573,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9999999999996
+        }
+      },
+      {
+        "id": "rag-23",
+        "category": "semantic",
+        "question": "The carrier lost my parcel. Do I pay for the original shipping?",
+        "ground_truth": "Lost packages qualify for a full refund including original shipping, with no return required.",
+        "reference_doc_ids": [
+          "refund-policy"
+        ],
+        "answer": "No. If the carrier marks the order as lost (or there’s no tracking movement for 10 + days), you receive a full refund of the order amount **including the original shipping cost**. No return is required. 【refund-policy】",
+        "contexts": [
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early."
+        ],
+        "passages": [
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "score": 0.6421634150196143,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy"
+          },
+          {
+            "id": "lost-missing-packages::1",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.5934644760649086,
+            "text": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "title": "Lost or Missing Packages"
+          },
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "score": 0.5016524941221625,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages"
+          }
+        ],
+        "retrieval_ms": 38.80059998482466,
+        "end_to_end_ms": 15083.59890000429,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.6629950639559731
+        }
+      },
+      {
+        "id": "rag-24",
+        "category": "exact",
+        "question": "How long does an authorization hold take to clear?",
+        "ground_truth": "A temporary authorization hold clears in 1-3 business days.",
+        "reference_doc_ids": [
+          "account-payment"
+        ],
+        "answer": "A temporary authorization hold typically clears within 1‑3 business days. 【account-payment】",
+        "contexts": [
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+          "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day."
+        ],
+        "passages": [
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "score": 0.580827534198761,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment"
+          },
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "score": 0.41937599066639075,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation"
+          },
+          {
+            "id": "contact-escalation::0",
+            "doc_id": "contact-escalation",
+            "content": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Contact & Escalation"
+            },
+            "score": 0.35367996554613024,
+            "text": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "title": "Contact & Escalation"
+          }
+        ],
+        "retrieval_ms": 64.38140000682324,
+        "end_to_end_ms": 14766.765899956226,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9092945892062599
+        }
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "id": "rag-01",
+        "category": "exact",
+        "question": "SKU-9021 定制款耳机拆封后支持 7 天无理由退货吗？",
+        "ground_truth": "SKU-9021 属于个人定制耳机，非质量问题拆封后不支持 7 天无理由退货。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "不支持。SKU‑9021 为个人定制耳机，若非质量问题在拆封后不能享受 7 天无理由退货。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 23.372936176854427,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 8.516749382019043,
+            "score": 8.516749382019043
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 17.043044135260313,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 8.355767250061035,
+            "score": 8.355767250061035
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 5.253625060192879,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.003124237060547,
+            "score": 6.003124237060547
+          }
+        ],
+        "retrieval_ms": 350.68809997756034,
+        "end_to_end_ms": 14368.541999952868,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7333681682440315
+        }
+      },
+      {
+        "id": "rag-02",
+        "category": "exact",
+        "question": "SKU-9021 确认有制造缺陷后怎么售后？",
+        "ground_truth": "凭订单号申请售后检测，确认制造缺陷后提供更换。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "在确认 SKU‑9021 存在制造缺陷后，您可凭订单号申请售后检测，检测确认后我们会为您更换耳机。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 17.963301285729674,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 8.522846221923828,
+            "score": 8.522846221923828
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 6.666931718315028,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.838373184204102,
+            "score": 7.838373184204102
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 3.1446708455018393,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 5.071414947509766,
+            "score": 5.071414947509766
+          }
+        ],
+        "retrieval_ms": 347.69239998422563,
+        "end_to_end_ms": 15008.44409991987,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.7385258042656205
+        }
+      },
+      {
+        "id": "rag-03",
+        "category": "exact",
+        "question": "SKU-7788 是蓝牙什么版本？",
+        "ground_truth": "SKU-7788 支持蓝牙 5.3。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "SKU‑7788 支持蓝牙 5.3 版本【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 10.078334943948368,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 8.525161743164062,
+            "score": 8.525161743164062
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 4.261332482852927,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 6.247119903564453,
+            "score": 6.247119903564453
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 1.5723354227509196,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 5.720613956451416,
+            "score": 5.720613956451416
+          }
+        ],
+        "retrieval_ms": 332.7517999568954,
+        "end_to_end_ms": 15233.006599941291,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.3714328980094965
+        }
+      },
+      {
+        "id": "rag-04",
+        "category": "exact",
+        "question": "SKU-7788 单次和带盒续航分别多久？",
+        "ground_truth": "SKU-7788 单次续航 8 小时，配合充电盒总续航 32 小时。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "SKU‑7788 的单次续航约为 8 小时，配合充电盒使用时总续航可达 32 小时【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 15.070876744226585,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 8.65780258178711,
+            "score": 8.65780258178711
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 1.985174178488998,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 6.47944450378418,
+            "score": 6.47944450378418
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 1.5723354227509196,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.109439849853516,
+            "score": 6.109439849853516
+          }
+        ],
+        "retrieval_ms": 356.9841000717133,
+        "end_to_end_ms": 15237.337599974126,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5892351960102867
+        }
+      },
+      {
+        "id": "rag-05",
+        "category": "exact",
+        "question": "SKU-7788 没用过包装完整，几天内能退？",
+        "ground_truth": "未使用且包装完整时，签收后 7 天内可申请无理由退货。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "未使用且包装完整的 SKU‑7788，可在签收后 **7 天** 内申请无理由退货【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 12.140131937593509,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 8.796380043029785,
+            "score": 8.796380043029785
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 1.985174178488998,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 6.86733865737915,
+            "score": 6.86733865737915
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 1.5723354227509196,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.195150375366211,
+            "score": 6.195150375366211
+          }
+        ],
+        "retrieval_ms": 369.247299968265,
+        "end_to_end_ms": 14868.637899984606,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.37110066930961777
+        }
+      },
+      {
+        "id": "rag-06",
+        "category": "exact",
+        "question": "SKU-6600 的容量和 USB-C 最大功率是多少？",
+        "ground_truth": "额定容量为 10000mAh，USB-C 最大输出 20W。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "SKU‑6600 的额定容量为 **10000 mAh**，USB‑C 最大输出功率为 **20 W**【sku-6600-battery】.",
+        "contexts": [
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。"
+        ],
+        "passages": [
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 18.986803282743438,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 8.413908004760742,
+            "score": 8.413908004760742
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 2.1550483370370785,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 5.727115631103516,
+            "score": 5.727115631103516
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 4.261332482852927,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 5.312305450439453,
+            "score": 5.312305450439453
+          }
+        ],
+        "retrieval_ms": 338.3441000478342,
+        "end_to_end_ms": 14982.708199997433,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6197468124376447
+        }
+      },
+      {
+        "id": "rag-07",
+        "category": "exact",
+        "question": "SKU-6600 能走航空快递吗？",
+        "ground_truth": "不能。SKU-6600 仅支持标准陆运，不支持航空快递。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "不能。SKU‑6600 仅支持标准陆运，不支持航空快递【sku-6600-battery】.",
+        "contexts": [
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。"
+        ],
+        "passages": [
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 11.523459914175216,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 8.673053741455078,
+            "score": 8.673053741455078
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 2.1550483370370785,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.6230058670043945,
+            "score": 7.6230058670043945
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 1.985174178488998,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 6.80343770980835,
+            "score": 6.80343770980835
+          }
+        ],
+        "retrieval_ms": 328.8535999599844,
+        "end_to_end_ms": 14990.94069993589,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5957075440507332
+        }
+      },
+      {
+        "id": "rag-08",
+        "category": "exact",
+        "question": "SKU-6600 发货后几天送达？",
+        "ground_truth": "预计 5 至 8 个工作日送达。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "SKU‑6600 发货后预计在 **5 至 8 个工作日** 内送达【sku-6600-battery】.",
+        "contexts": [
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。"
+        ],
+        "passages": [
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.032266458495966696,
+            "bm25_score": 13.095795336926138,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 8.572675704956055,
+            "score": 8.572675704956055
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 3.4581519010306208,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.573812484741211,
+            "score": 7.573812484741211
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 3.970348356977996,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 6.752588272094727,
+            "score": 6.752588272094727
+          }
+        ],
+        "retrieval_ms": 329.8808999825269,
+        "end_to_end_ms": 14846.510100062005,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5424850935893317
+        }
+      },
+      {
+        "id": "rag-09",
+        "category": "semantic",
+        "question": "我买的那款定制耳机已经拆开了，只是不喜欢了，能退吗？",
+        "ground_truth": "如果是 SKU-9021 定制耳机，非质量问题拆封后不支持 7 天无理由退货。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "根据 SKU‑9021（个人定制耳机）的退货政策，拆封后若不是质量问题，是不支持 7 天无理由退货的。只有在确认存在制造缺陷时，才可以申请售后检测并更换。因此，已拆开的定制耳机仅因“不喜欢”而退货是不可以的。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 4.561125471673793,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.122404098510742,
+            "score": 7.122404098510742
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 5.3135862918357155,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 6.625156402587891,
+            "score": 6.625156402587891
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 1.935869991431279,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.319573402404785,
+            "score": 6.319573402404785
+          }
+        ],
+        "retrieval_ms": 410.19950003828853,
+        "end_to_end_ms": 15228.0370000517,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.5473018934779583
+        }
+      },
+      {
+        "id": "rag-10",
+        "category": "semantic",
+        "question": "标准款耳机加上充电盒能听多久？",
+        "ground_truth": "SKU-7788 标准耳机配合充电盒总续航 32 小时。",
+        "reference_doc_ids": [
+          "sku-7788-spec"
+        ],
+        "answer": "标准款耳机单次可使用约 8 小时，配合充电盒后总续航可达 32 小时【sku-7788-spec】.",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 5.946749638124241,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.902914047241211,
+            "score": 7.902914047241211
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 1.7711954306119053,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 7.53749942779541,
+            "score": 7.53749942779541
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 1.935869991431279,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.863545894622803,
+            "score": 6.863545894622803
+          }
+        ],
+        "retrieval_ms": 403.1103999586776,
+        "end_to_end_ms": 14889.085599919781,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8036379246410931
+        }
+      },
+      {
+        "id": "rag-11",
+        "category": "semantic",
+        "question": "移动电源能不能加急坐飞机送来？",
+        "ground_truth": "SKU-6600 移动电源仅支持标准陆运，不支持航空快递。",
+        "reference_doc_ids": [
+          "sku-6600-battery"
+        ],
+        "answer": "不能。该移动电源仅支持标准陆运，不支持航空快递，无法加急坐飞机送达【sku-6600-battery】。",
+        "contexts": [
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.01639344262295082,
+            "bm25_score": null,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 7.728565216064453,
+            "score": 7.728565216064453
+          },
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 2.061796993645141,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.65134334564209,
+            "score": 7.65134334564209
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.032266458495966696,
+            "bm25_score": 4.975562245712149,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.998106956481934,
+            "score": 6.998106956481934
+          }
+        ],
+        "retrieval_ms": 337.49899989925325,
+        "end_to_end_ms": 15178.71429992374,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.3333333333,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.39236398567698605
+        }
+      },
+      {
+        "id": "rag-12",
+        "category": "semantic",
+        "question": "这款定制耳机坏了是直接退钱还是换货？",
+        "ground_truth": "SKU-9021 质量问题需凭订单号检测，确认制造缺陷后更换。",
+        "reference_doc_ids": [
+          "sku-9021-custom"
+        ],
+        "answer": "根据 SKU‑9021 的售后政策，定制耳机若出现质量问题，需要凭订单号先申请售后检测，确认是制造缺陷后会提供**换货**，并未说明直接退款的方式。 [sku-9021-custom]",
+        "contexts": [
+          "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+          "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。"
+        ],
+        "passages": [
+          {
+            "id": "sku-7788-spec::0",
+            "doc_id": "sku-7788-spec",
+            "content": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-7788 标准耳机参数（演示）"
+            },
+            "rrf_score": 0.03225806451612903,
+            "bm25_score": 4.561125471673793,
+            "text": "演示商品 SKU-7788 是非定制标准耳机，支持蓝牙 5. 3，单次续航 8 小时，配合充电盒总续航 32 小时。 未使用且包装完整时，签收后 7 天内可申请无理由退货。 此规则仅适用于 SKU-7788，不能套用到 SKU-9021 定制耳机。",
+            "title": "SKU-7788 标准耳机参数（演示）",
+            "rerank_score": 7.46693229675293,
+            "score": 7.46693229675293
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 5.81854916558774,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": 7.320466995239258,
+            "score": 7.320466995239258
+          },
+          {
+            "id": "sku-6600-battery::0",
+            "doc_id": "sku-6600-battery",
+            "content": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-6600 移动电源与配送（演示）"
+            },
+            "rrf_score": 0.015873015873015872,
+            "bm25_score": null,
+            "text": "演示商品 SKU-6600 移动电源额定容量为 10000mAh，USB-C 最大输出 20W，仅支持标准陆运，不支持航空快递。 发货后预计 5 至 8 个工作日送达。",
+            "title": "SKU-6600 移动电源与配送（演示）",
+            "rerank_score": 6.492862701416016,
+            "score": 6.492862701416016
+          }
+        ],
+        "retrieval_ms": 376.1129999766126,
+        "end_to_end_ms": 15200.571800000034,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.49999999995,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7956414280176154
+        }
+      },
+      {
+        "id": "rag-13",
+        "category": "semantic",
+        "question": "How long does a refund take to show up?",
+        "ground_truth": "Refunds go to the original payment method and take 5-7 business days to appear.",
+        "reference_doc_ids": [
+          "refund-policy"
+        ],
+        "answer": "Refunds are issued to the original payment method and typically take **5‑7 business days** to appear.【refund-policy】",
+        "contexts": [
+          "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days."
+        ],
+        "passages": [
+          {
+            "id": "refund-policy::0",
+            "doc_id": "refund-policy",
+            "content": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 4.349136849017114,
+            "text": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "title": "Refund Policy",
+            "rerank_score": 7.006663799285889,
+            "score": 7.006663799285889
+          },
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 2.972286035613954,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges",
+            "rerank_score": 1.8178517818450928,
+            "score": 1.8178517818450928
+          },
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "rrf_score": 0.031054405392392875,
+            "bm25_score": 1.6712095241171232,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation",
+            "rerank_score": 1.6300818920135498,
+            "score": 1.6300818920135498
+          }
+        ],
+        "retrieval_ms": 290.5007000081241,
+        "end_to_end_ms": 14808.901899959892,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8025100110752922
+        }
+      },
+      {
+        "id": "rag-14",
+        "category": "exact",
+        "question": "After how many days without tracking movement is a parcel lost?",
+        "ground_truth": "An order with no tracking movement for 10 or more days qualifies as lost.",
+        "reference_doc_ids": [
+          "refund-policy",
+          "lost-missing-packages"
+        ],
+        "answer": "A parcel is considered lost when there has been **no tracking movement for 10 days or more**【refund-policy】【lost-missing-packages】.",
+        "contexts": [
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+          "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed."
+        ],
+        "passages": [
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 8.342957313053718,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy",
+            "rerank_score": 6.087111473083496,
+            "score": 6.087111473083496
+          },
+          {
+            "id": "lost-missing-packages::1",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Lost or Missing Packages"
+            },
+            "rrf_score": 0.031746031746031744,
+            "bm25_score": 4.909891891132252,
+            "text": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "title": "Lost or Missing Packages",
+            "rerank_score": 1.9232007265090942,
+            "score": 1.9232007265090942
+          },
+          {
+            "id": "shipping-delivery::0",
+            "doc_id": "shipping-delivery",
+            "content": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Shipping & Delivery"
+            },
+            "rrf_score": 0.031754032258064516,
+            "bm25_score": 5.795023725769298,
+            "text": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "title": "Shipping & Delivery",
+            "rerank_score": 1.3372963666915894,
+            "score": 1.3372963666915894
+          }
+        ],
+        "retrieval_ms": 329.94810002855957,
+        "end_to_end_ms": 15236.388599965721,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.6666666666666666,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999666667,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7674942126930772
+        }
+      },
+      {
+        "id": "rag-15",
+        "category": "semantic",
+        "question": "It says delivered but there is nothing at my door. What now?",
+        "ground_truth": "Check with neighbors and the building office, then wait 48 hours because packages can be scanned early.",
+        "reference_doc_ids": [
+          "lost-missing-packages"
+        ],
+        "answer": "If the tracking shows the order as “delivered” but you don’t see anything at your door, first check with any neighbors or your building’s office to see if the package was left with them. After that, wait up to 48 hours, as sometimes packages are scanned as delivered a little early. [lost-missing-packages]",
+        "contexts": [
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+          "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear."
+        ],
+        "passages": [
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 5.246557682281584,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages",
+            "rerank_score": -4.995476722717285,
+            "score": -4.995476722717285
+          },
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "rrf_score": 0.031054405392392875,
+            "bm25_score": 3.2512080469206173,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation",
+            "rerank_score": -9.324195861816406,
+            "score": -9.324195861816406
+          },
+          {
+            "id": "refund-policy::0",
+            "doc_id": "refund-policy",
+            "content": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.014705882352941176,
+            "bm25_score": null,
+            "text": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "title": "Refund Policy",
+            "rerank_score": -10.058494567871094,
+            "score": -10.058494567871094
+          }
+        ],
+        "retrieval_ms": 328.47389997914433,
+        "end_to_end_ms": 14468.429400003515,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6003310247803487
+        }
+      },
+      {
+        "id": "rag-16",
+        "category": "exact",
+        "question": "What are the standard and express shipping times?",
+        "ground_truth": "Standard shipping takes 3-5 business days and express takes 1-2 business days.",
+        "reference_doc_ids": [
+          "shipping-delivery"
+        ],
+        "answer": "Standard shipping takes 3‑5 business days, and express shipping takes 1‑2 business days【shipping-delivery】.",
+        "contexts": [
+          "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+          "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days."
+        ],
+        "passages": [
+          {
+            "id": "shipping-delivery::0",
+            "doc_id": "shipping-delivery",
+            "content": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Shipping & Delivery"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 6.917989200185938,
+            "text": "Standard shipping takes 3-5 business days; express takes 1-2 business days. Orders placed before 2pm ET ship the same business day. Tracking numbers are emailed once the carrier scans the package. Delivery estimates are not guarantees; carrier delays do not by themselves qualify an order as lost until 10 days without a scan have elapsed.",
+            "title": "Shipping & Delivery",
+            "rerank_score": 8.441062927246094,
+            "score": 8.441062927246094
+          },
+          {
+            "id": "refund-policy::0",
+            "doc_id": "refund-policy",
+            "content": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03055037313432836,
+            "bm25_score": 2.1869522430351154,
+            "text": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "title": "Refund Policy",
+            "rerank_score": -6.019991874694824,
+            "score": -6.019991874694824
+          },
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "rrf_score": 0.030776515151515152,
+            "bm25_score": 1.707636631914606,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation",
+            "rerank_score": -6.267405033111572,
+            "score": -6.267405033111572
+          }
+        ],
+        "retrieval_ms": 313.19899996742606,
+        "end_to_end_ms": 15005.003499914892,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9505883105042411
+        }
+      },
+      {
+        "id": "rag-17",
+        "category": "semantic",
+        "question": "I changed my mind but the package already shipped. Can I cancel?",
+        "ground_truth": "Shipped orders cannot be cancelled; refuse delivery or start a return instead.",
+        "reference_doc_ids": [
+          "order-cancellation"
+        ],
+        "answer": "No. Once an order has shipped it cannot be cancelled. Instead, you’ll need to refuse delivery when it arrives or begin a return after you receive it. [order-cancellation]",
+        "contexts": [
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding."
+        ],
+        "passages": [
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 4.334533518425042,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation",
+            "rerank_score": 1.4667888879776,
+            "score": 1.4667888879776
+          },
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.030798389007344232,
+            "bm25_score": 0.5357645516043105,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy",
+            "rerank_score": -3.7923696041107178,
+            "score": -3.7923696041107178
+          },
+          {
+            "id": "lost-missing-packages::1",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Lost or Missing Packages"
+            },
+            "rrf_score": 0.03125763125763126,
+            "bm25_score": 2.0846622898476848,
+            "text": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "title": "Lost or Missing Packages",
+            "rerank_score": -6.4628190994262695,
+            "score": -6.4628190994262695
+          }
+        ],
+        "retrieval_ms": 341.3200000068173,
+        "end_to_end_ms": 15016.354599967599,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.25,
+          "answer_relevancy": 0.8308852621902746
+        }
+      },
+      {
+        "id": "rag-18",
+        "category": "semantic",
+        "question": "Can I send back a gift card?",
+        "ground_truth": "Gift cards cannot be returned.",
+        "reference_doc_ids": [
+          "returns-exchanges"
+        ],
+        "answer": "No, gift cards cannot be returned. [returns-exchanges]",
+        "contexts": [
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted."
+        ],
+        "passages": [
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 3.0630701013502315,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges",
+            "rerank_score": 2.784325122833252,
+            "score": 2.784325122833252
+          },
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "rrf_score": 0.0317780580075662,
+            "bm25_score": 5.3088149432904395,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment",
+            "rerank_score": -10.149840354919434,
+            "score": -10.149840354919434
+          },
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03128054740957967,
+            "bm25_score": 0.7363759798879501,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy",
+            "rerank_score": -10.37721061706543,
+            "score": -10.37721061706543
+          }
+        ],
+        "retrieval_ms": 325.31999994535,
+        "end_to_end_ms": 14887.162699946202,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8694293414695102
+        }
+      },
+      {
+        "id": "rag-19",
+        "category": "exact",
+        "question": "What do I need for a warranty claim?",
+        "ground_truth": "Provide the order number and a description of the defect. Manufacturing defects are handled with a replacement.",
+        "reference_doc_ids": [
+          "warranty"
+        ],
+        "answer": "For a warranty claim you must provide the order number and a description of the defect. [ warranty ]",
+        "contexts": [
+          "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion."
+        ],
+        "passages": [
+          {
+            "id": "warranty::0",
+            "doc_id": "warranty",
+            "content": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Warranty"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 4.17185767690587,
+            "text": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "title": "Warranty",
+            "rerank_score": 5.563294410705566,
+            "score": 5.563294410705566
+          },
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03125763125763126,
+            "bm25_score": 1.820548980322379,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy",
+            "rerank_score": -9.674051284790039,
+            "score": -9.674051284790039
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.030798389007344232,
+            "bm25_score": 1.1387905820931854,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy",
+            "rerank_score": -10.231009483337402,
+            "score": -10.231009483337402
+          }
+        ],
+        "retrieval_ms": 330.57680004276335,
+        "end_to_end_ms": 14858.392999973148,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.871943126028636
+        }
+      },
+      {
+        "id": "rag-20",
+        "category": "semantic",
+        "question": "I dropped my electronics. Is the damage covered?",
+        "ground_truth": "Accidental damage is not covered by the limited warranty.",
+        "reference_doc_ids": [
+          "warranty"
+        ],
+        "answer": "No, the damage from dropping your electronics is not covered. The 1‑year limited warranty only covers manufacturing defects; accidental damage such as drops is excluded. 【warranty】",
+        "contexts": [
+          "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+          "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。"
+        ],
+        "passages": [
+          {
+            "id": "warranty::0",
+            "doc_id": "warranty",
+            "content": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Warranty"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 7.523999619937248,
+            "text": "Electronics carry a 1-year limited warranty covering manufacturing defects. Accidental damage and normal wear are not covered. Warranty claims require the order number and a description of the defect and are handled as a replacement, not a cash refund.",
+            "title": "Warranty",
+            "rerank_score": 2.9711270332336426,
+            "score": 2.9711270332336426
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.030414746543778803,
+            "bm25_score": 0.4857148301358496,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy",
+            "rerank_score": -10.252878189086914,
+            "score": -10.252878189086914
+          },
+          {
+            "id": "sku-9021-custom::0",
+            "doc_id": "sku-9021-custom",
+            "content": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "metadata": {
+              "chunk": 0,
+              "title": "SKU-9021 定制耳机规则（演示）"
+            },
+            "rrf_score": 0.013888888888888888,
+            "bm25_score": null,
+            "text": "演示商品 SKU-9021 是个人定制耳机。 非质量问题拆封后不支持 7 天无理由退货。 质量问题可凭订单号申请售后检测； 确认制造缺陷后提供更换。 此规则仅适用于 SKU-9021。",
+            "title": "SKU-9021 定制耳机规则（演示）",
+            "rerank_score": -11.114032745361328,
+            "score": -11.114032745361328
+          }
+        ],
+        "retrieval_ms": 338.27569999266416,
+        "end_to_end_ms": 14988.821599981748,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.8333333332916666,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8053869092526428
+        }
+      },
+      {
+        "id": "rag-21",
+        "category": "semantic",
+        "question": "Can an agent change my saved credit card?",
+        "ground_truth": "Support agents cannot view or change stored card details. Update the payment method from Account Settings.",
+        "reference_doc_ids": [
+          "account-payment"
+        ],
+        "answer": "No. Support agents cannot view or change stored card details; only you can update your payment method from Account Settings. 【account-payment】",
+        "contexts": [
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier."
+        ],
+        "passages": [
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 10.022174358922484,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment",
+            "rerank_score": 3.2875850200653076,
+            "score": 3.2875850200653076
+          },
+          {
+            "id": "refund-policy::2",
+            "doc_id": "refund-policy",
+            "content": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "metadata": {
+              "chunk": 2,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 2.4399923825035974,
+            "text": "Partial refunds may be offered for items damaged in transit at the agent's discretion.",
+            "title": "Refund Policy",
+            "rerank_score": -8.471996307373047,
+            "score": -8.471996307373047
+          },
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "rrf_score": 0.015873015873015872,
+            "bm25_score": null,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges",
+            "rerank_score": -10.277486801147461,
+            "score": -10.277486801147461
+          }
+        ],
+        "retrieval_ms": 349.6241000248119,
+        "end_to_end_ms": 14748.975399998017,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.7307233149513017
+        }
+      },
+      {
+        "id": "rag-22",
+        "category": "exact",
+        "question": "When is customer support open?",
+        "ground_truth": "Support is open 9am-6pm ET, Monday to Friday.",
+        "reference_doc_ids": [
+          "contact-escalation"
+        ],
+        "answer": "Customer support is available 9 a.m. – 6 p.m. ET, Monday through Friday. [contact-escalation]",
+        "contexts": [
+          "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early."
+        ],
+        "passages": [
+          {
+            "id": "contact-escalation::0",
+            "doc_id": "contact-escalation",
+            "content": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Contact & Escalation"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 2.906409475144997,
+            "text": "Support hours are 9am-6pm ET, Monday to Friday. Complex billing disputes, legal threats, safety issues, or any request the agent is not authorized to resolve must be escalated to a human specialist. Escalations create a ticket and promise a response within one business day.",
+            "title": "Contact & Escalation",
+            "rerank_score": -2.4909274578094482,
+            "score": -2.4909274578094482
+          },
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "rrf_score": 0.031754032258064516,
+            "bm25_score": 1.7066719396810488,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment",
+            "rerank_score": -5.651392459869385,
+            "score": -5.651392459869385
+          },
+          {
+            "id": "lost-missing-packages::0",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Lost or Missing Packages"
+            },
+            "rrf_score": 0.03125763125763126,
+            "bm25_score": 1.657973126246474,
+            "text": "If tracking shows 'delivered' but the customer did not receive the package, advise checking with neighbors and the building office, then wait 48 hours as packages are sometimes scanned early.",
+            "title": "Lost or Missing Packages",
+            "rerank_score": -8.92531681060791,
+            "score": -8.92531681060791
+          }
+        ],
+        "retrieval_ms": 327.93380005750805,
+        "end_to_end_ms": 15288.512200000696,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.9999999999,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7845548074436963
+        }
+      },
+      {
+        "id": "rag-23",
+        "category": "semantic",
+        "question": "The carrier lost my parcel. Do I pay for the original shipping?",
+        "ground_truth": "Lost packages qualify for a full refund including original shipping, with no return required.",
+        "reference_doc_ids": [
+          "refund-policy"
+        ],
+        "answer": "You will not have to pay for the original shipping. If the carrier marks the order as lost (or there’s no tracking movement for 10 days), you are entitled to a full refund of the order amount **including** the original shipping cost, and no return is required【refund-policy】.",
+        "contexts": [
+          "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+          "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+          "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier."
+        ],
+        "passages": [
+          {
+            "id": "refund-policy::1",
+            "doc_id": "refund-policy",
+            "content": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.03278688524590164,
+            "bm25_score": 7.8965666332946105,
+            "text": "Lost packages: if a carrier marks an order as lost, or an order shows no tracking movement for 10 or more days, the customer is entitled to a full refund of the order amount, including original shipping. No return is required for lost packages. Refunds above the order amount are never permitted.",
+            "title": "Refund Policy",
+            "rerank_score": 5.976180553436279,
+            "score": 5.976180553436279
+          },
+          {
+            "id": "lost-missing-packages::1",
+            "doc_id": "lost-missing-packages",
+            "content": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "metadata": {
+              "chunk": 1,
+              "title": "Lost or Missing Packages"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 5.118228101361062,
+            "text": "If tracking has not updated for 10 or more days, or the carrier explicitly marks the order 'lost', treat the package as lost and process a full refund per the Refund Policy. Always confirm the carrier status with get_tracking before deciding.",
+            "title": "Lost or Missing Packages",
+            "rerank_score": -0.4359692335128784,
+            "score": -0.4359692335128784
+          },
+          {
+            "id": "returns-exchanges::0",
+            "doc_id": "returns-exchanges",
+            "content": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Returns & Exchanges"
+            },
+            "rrf_score": 0.03125,
+            "bm25_score": 3.875737053390618,
+            "text": "Customers may return unused items within 30 days for a full refund or exchange. Start a return from the Orders page to receive a prepaid label. Final-sale items and gift cards cannot be returned. Exchanges ship once the original item is scanned by the return carrier.",
+            "title": "Returns & Exchanges",
+            "rerank_score": -3.4360809326171875,
+            "score": -3.4360809326171875
+          }
+        ],
+        "retrieval_ms": 356.19299998506904,
+        "end_to_end_ms": 14941.830500029027,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 0.6666666666666666,
+          "answer_relevancy": 0.6347466196296792
+        }
+      },
+      {
+        "id": "rag-24",
+        "category": "exact",
+        "question": "How long does an authorization hold take to clear?",
+        "ground_truth": "A temporary authorization hold clears in 1-3 business days.",
+        "reference_doc_ids": [
+          "account-payment"
+        ],
+        "answer": "The authorization hold is temporary and typically clears within 1‑3 business days after checkout【account-payment】.",
+        "contexts": [
+          "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+          "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+          "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear."
+        ],
+        "passages": [
+          {
+            "id": "account-payment::0",
+            "doc_id": "account-payment",
+            "content": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Account & Payment"
+            },
+            "rrf_score": 0.03252247488101533,
+            "bm25_score": 3.899911285938768,
+            "text": "We accept major credit cards and store credit. A temporary authorization hold may appear at checkout and clears in 1-3 business days. We never store full card numbers. Customers can update their payment method from Account Settings; support agents cannot view or change stored card details.",
+            "title": "Account & Payment",
+            "rerank_score": 7.78184700012207,
+            "score": 7.78184700012207
+          },
+          {
+            "id": "order-cancellation::0",
+            "doc_id": "order-cancellation",
+            "content": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Order Cancellation"
+            },
+            "rrf_score": 0.03200204813108039,
+            "bm25_score": 3.010594627227206,
+            "text": "Orders can be cancelled for a full refund any time before they ship. Once an order has shipped it cannot be cancelled; the customer should instead refuse delivery or start a return. Cancellations are processed immediately and the hold on the payment method is released within 1-3 business days.",
+            "title": "Order Cancellation",
+            "rerank_score": -2.0108752250671387,
+            "score": -2.0108752250671387
+          },
+          {
+            "id": "refund-policy::0",
+            "doc_id": "refund-policy",
+            "content": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "metadata": {
+              "chunk": 0,
+              "title": "Refund Policy"
+            },
+            "rrf_score": 0.0317780580075662,
+            "bm25_score": 4.349136849017114,
+            "text": "Refunds are available within 30 days of the delivery date for items in original condition. Refunds are issued to the original payment method and take 5-7 business days to appear.",
+            "title": "Refund Policy",
+            "rerank_score": -4.532090187072754,
+            "score": -4.532090187072754
+          }
+        ],
+        "retrieval_ms": 359.92149997036904,
+        "end_to_end_ms": 14862.875199993141,
+        "doc_recall_at_k": 1.0,
+        "doc_precision_at_k": 0.3333333333333333,
+        "ragas": {
+          "context_recall": 1.0,
+          "context_precision": 0.99999999995,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8469703650329604
+        }
+      }
+    ]
+  }
+}

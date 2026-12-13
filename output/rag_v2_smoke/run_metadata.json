@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-12T11:42:21.295902+00:00",
+  "retrieval_only": false,
+  "settings": {
+    "backend": "auto",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "recall_k": 20,
+    "top_k": 3,
+    "rrf_k": 60,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "max_length": 512,
+    "inference_concurrency": 2,
+    "timeout": 120.0
+  },
+  "generator_model": "openai/gpt-oss-120b",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_embedding_model": "all-MiniLM-L6-v2",
+  "index": {
+    "singleton": true,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "document_count": 40,
+    "total_length": 1932,
+    "updated_at": "2026-12-12T11:41:54.415770+00:00"
+  },
+  "dataset_sha256": "98e90e681ad5dbc2e05407cbbb51a96f9b52df4a381b94f1ef9de6f847e71cc8",
+  "expected_case_ids": [
+    "rag-01",
+    "rag-02"
+  ],
+  "pipeline_complete": true
+}

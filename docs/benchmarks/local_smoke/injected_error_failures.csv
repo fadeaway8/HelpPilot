@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/api/v1/chat/stream [SSE total],CatchResponseError('SSE error 429: injected smoke error'),2,2026-12-02T03:40:55Z,2026-12-02T03:40:56Z

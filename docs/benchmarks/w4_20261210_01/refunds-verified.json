@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-12-10T04:12:52.354962+00:00",
+  "database": "helppilot_w4_20261210_01",
+  "tickets": 5,
+  "decisions": 5,
+  "executions": 5,
+  "duplicate_executions": 0,
+  "terminal_status": "COMPLETED",
+  "same_key_replay": "passed",
+  "scope": "simulated SQL refund ledger; no external payment provider"
+}

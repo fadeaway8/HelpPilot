@@ -1,0 +1,21 @@
+{
+  "finished_at": "2026-12-10T07:13:49.573383+00:00",
+  "exit_code": 0,
+  "llm_mode": "real",
+  "users": 1,
+  "spawn_rate": 1.0,
+  "run_time": 180,
+  "health": {
+    "status": "healthy",
+    "dependencies": {
+      "postgres": "ok",
+      "redis": "ok",
+      "business_sqlite": "ok",
+      "checkpoints": "ok"
+    },
+    "checkpoint_backend": "postgres",
+    "rag_backend": "postgres",
+    "llm_mode": "real"
+  },
+  "qps_scope": "POST endpoints only; exclude SSE_METRIC"
+}

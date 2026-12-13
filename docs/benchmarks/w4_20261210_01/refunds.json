@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-10T04:09:15.350853+00:00",
+  "database": "helppilot_w4_20261210_01",
+  "fixtures": [
+    {
+      "mode": "acceptance_fixture",
+      "status": "waiting_approval",
+      "thread_id": "accept-8d681eeca0484862a5ab2d6f50a30b0e",
+      "order_id": "ORD-W2-f1f42039351a4307b21a",
+      "customer_id": "CUST-1001",
+      "amount": 129.99,
+      "approval_id": 1,
+      "api_confirmed": true
+    },
+    {
+      "mode": "acceptance_fixture",
+      "status": "waiting_approval",
+      "thread_id": "accept-904cfa61eab940abba470ddcdb23482d",
+      "order_id": "ORD-W2-51f5a99bbd9546c29a1f",
+      "customer_id": "CUST-1001",
+      "amount": 129.99,
+      "approval_id": 2,
+      "api_confirmed": true
+    },
+    {
+      "mode": "acceptance_fixture",
+      "status": "waiting_approval",
+      "thread_id": "accept-d94846efe79348fb8782a625898aea40",
+      "order_id": "ORD-W2-204df4f0ab2246bba87c",
+      "customer_id": "CUST-1001",
+      "amount": 129.99,
+      "approval_id": 3,
+      "api_confirmed": true
+    },
+    {
+      "mode": "acceptance_fixture",
+      "status": "waiting_approval",
+      "thread_id": "accept-192c67aeb5a44c109734e79e42cf78a7",
+      "order_id": "ORD-W2-7d15303abaef49879f00",
+      "customer_id": "CUST-1001",
+      "amount": 129.99,
+      "approval_id": 4,
+      "api_confirmed": true
+    },
+    {
+      "mode": "acceptance_fixture",
+      "status": "waiting_approval",
+      "thread_id": "accept-6392062588ee426e837dfc11935aca5a",
+      "order_id": "ORD-W2-0f5c6cd9783d4b018876",
+      "customer_id": "CUST-1001",
+      "amount": 129.99,
+      "approval_id": 5,
+      "api_confirmed": true
+    }
+  ]
+}

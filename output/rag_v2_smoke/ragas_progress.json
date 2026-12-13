@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "identity": {
+    "pipeline_sha256": "d8ec78c04b6e0d1ffcec12a2eabae507ba33c2b6121601b13f239ec026f41c3d",
+    "judge_model": "openai/gpt-oss-120b",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "rubric": "ragas-0.3.9-defaults-v1"
+  },
+  "scores": {
+    "baseline": {
+      "rag-01": {
+        "context_recall": 1.0,
+        "context_precision": 0.99999999995,
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.4622925816899452
+      },
+      "rag-02": {
+        "context_recall": 1.0,
+        "context_precision": 0.99999999995,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.8682815297264549
+      }
+    },
+    "hybrid_rerank": {
+      "rag-01": {
+        "context_recall": 1.0,
+        "context_precision": 0.99999999995,
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.27492062462909
+      },
+      "rag-02": {
+        "context_recall": 1.0,
+        "context_precision": 0.9999999999,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8727050523513591
+      }
+    }
+  }
+}
